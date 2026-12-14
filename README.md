@@ -24,10 +24,8 @@ Croquetas-Team-brain-tumor-mri/
 │   ├── code2.ipynb             # Experiment 2: Convolutional LoRA (r ∈ {1, 2, 4, 8, 16, 32})
 │   ├── code3.ipynb             # Experiment 3: Residual Bottleneck Adapters (rf ∈ {16, 8, 4, 2})
 │   └── code4.ipynb             # Experiment 4: Robustness to visual corruptions & data scarcity
-├── DATA/                       # Local dataset directory (excluded via .gitignore)
 ├── README.md                   # Project overview, EDA, methodology, and results
-├── requirements.txt            # Python dependencies
-└── .gitignore                  # Excludes DATA/, model weights, and cache files
+└── requirements.txt            # Python dependencies
 ```
 
 ## Exploratory Data Analysis & Deduplication
