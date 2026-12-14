@@ -15,21 +15,19 @@ This repository evaluates parameter-efficient and layer-wise adaptation strategi
 ---
 
 ## Repository Structure
-
 ```text
-Project/
-├── CODES_FIXED/
-│   ├── delete_duplicates.py    # Script to remove duplicate MRI scans
-│   ├── EDA.ipynb               # Exploratory Data Analysis
-│   ├── code1.ipynb             # Experiment 1 (Layer-wise Unfreezing)
-│   ├── code2.ipynb             # Experiment 2 (LoRA Adaptation)
-│   ├── code3.ipynb             # Experiment 3 (Bottleneck Adapters)
-│   └── code4.ipynb             # Experiment 4 (Robustness & Comparison)
-├── PRESENTATION/
-│   └── Presentation.pptx       # Final project slide deck
-├── ProjectPresentation.pdf     # Project proposal / overview
+Croquetas-Team-brain-tumor-mri/
+├── CODE/
+│   ├── delete_duplicates.py    # Removes near-duplicate and train–test leaked MRI scans
+│   ├── EDA.ipynb               # Exploratory Data Analysis and class distribution inspection
+│   ├── code1.ipynb             # Experiment 1: Layer-wise Unfreezing (progressive & isolated)
+│   ├── code2.ipynb             # Experiment 2: Convolutional LoRA (r ∈ {1, 2, 4, 8, 16, 32})
+│   ├── code3.ipynb             # Experiment 3: Residual Bottleneck Adapters (rf ∈ {16, 8, 4, 2})
+│   └── code4.ipynb             # Experiment 4: Robustness to visual corruptions & data scarcity
+├── DATA/                       # Local dataset directory (excluded via .gitignore)
+├── README.md                   # Project overview, EDA, methodology, and results
 ├── requirements.txt            # Python dependencies
-└── .gitignore                  # Excludes heavy DATA/ folder and caches
+└── .gitignore                  # Excludes DATA/, model weights, and cache files
 ```
 
 ## Exploratory Data Analysis & Deduplication
