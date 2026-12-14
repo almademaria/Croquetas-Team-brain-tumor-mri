@@ -32,7 +32,7 @@ Croquetas-Team-brain-tumor-mri/
 
 We use the **Brain Tumor MRI Dataset** (Kaggle), comprising grayscale axial MRI scans across four categories (*glioma*, *meningioma*, *pituitary*, and *no-tumor*), resized to $224 \times 224$ with standard normalization and evaluated across three random seeds. While the raw dataset appears balanced—with **1,400 training** and **400 test** images per class (**7,200 total**)—exploratory inspection revealed extensive **near-duplicate and mirrored/flipped images** both within the training set and leaked across the train–test split.
 
-To eliminate data leakage, **2,972 duplicate images** were removed from the original 5,600 training samples (`CODES_FIXED/delete_duplicates.py`), leaving **2,628 unique scans** split into **2,234 training** and **394 validation** images while keeping the **1,600 test images** intact:
+To eliminate data leakage, **2,972 duplicate images** were removed from the original 5,600 training samples (`CODES/delete_duplicates.py`), leaving **2,628 unique scans** split into **2,234 training** and **394 validation** images while keeping the **1,600 test images** intact:
 
 | Class | Original Train | Deduplicated Total | Final Train | Validation | Test |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -43,7 +43,6 @@ To eliminate data leakage, **2,972 duplicate images** were removed from the orig
 | **Total** | **5,600** | **2,628** | **2,234** | **394** | **1,600** |
 
 Because deduplication introduces strong class imbalance—retaining 1,103 *glioma* scans versus only 295 *no-tumor* scans—we evaluate all models using **Macro-F1** (without class weights) so each category receives equal weight. Despite having the fewest samples, *no-tumor* (**0.99** recall) and *pituitary* (**0.95** recall) remain easily separable, whereas *glioma* (**0.77**) and *meningioma* (**0.83**) are the hardest classes to distinguish (e.g., with LoRA $r = 4$).
-
 
 ## Results & Conclusions
 
